@@ -6,7 +6,8 @@
 /* ============================================================
    MONTHLY UPDATE: CHANGE YOUR STATS HERE
    Edit only the text between the quotes, then save.
-   The page and the PDF both update from this one block.
+   The page updates by itself. The PDF is a separate file:
+   see "Make the PDF" in README.md.
    ============================================================ */
 const STATS = {
   updated:         "December 2026",
@@ -23,6 +24,7 @@ const STATS = {
   age25plus:       "~86%"
 };
 /* ================= END OF MONTHLY UPDATE ==================== */
+if (location.search === "?pdf") document.documentElement.className = "pdf";
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,7 +65,7 @@ const STATS = {
       <p class="lead">One corgi, two foster kittens we had to keep, and a designer who films it all in Brickell, Miami.</p>
       <div class="actions">
         <a class="button" href="mailto:houseofdunlap@gmail.com">Email Karin</a>
-        <button class="button light" type="button" onclick="window.print()">Save as PDF</button>
+        <a class="button light" href="house-of-dunlap-media-kit.pdf">Download PDF</a>
       </div>
     </div>
     <div class="hero-photo">
@@ -105,8 +107,8 @@ const STATS = {
       <div class="tile blue"><b data-stat="reached"></b><span>accounts reached in the last 30 days</span></div>
       <div class="tile espresso"><b data-stat="followers"></b><span>followers, <span data-stat="followerGrowth"></span> in 30 days</span></div>
       <div class="tile blue"><b data-stat="biggestReel"></b><span>views on our biggest Reel</span></div>
-      <div class="tile butter"><b data-stat="medianReel"></b><span>median Reel views</span></div>
-      <div class="tile espresso full"><b data-stat="engagement"></b><span>median engagement</span></div>
+      <div class="tile butter"><b data-stat="medianReel"></b><span>median Reel views, about one per follower</span></div>
+      <div class="tile espresso full"><b data-stat="engagement"></b><span>median engagement<small>Likes, comments, saves and shares ÷ accounts reached, per Reel, last 30 days</small></span></div>
       <div class="tile audience">
         <h3>Who’s watching</h3>
         <div class="meter"><p><span>Women</span><strong data-stat="women"></strong></p><i><i data-bar="women"></i></i></div>
@@ -125,9 +127,9 @@ const STATS = {
     <ul class="deals">
       <li class="deal">
         <div class="phone">
-          <div class="screen">
-            <video src="videos/eheyciga.mp4" poster="videos/eheyciga.jpg" preload="none" playsinline aria-label="Turner resting on a cream Eheyciga pet bed with Margaux behind him"></video>
-            <img class="print-cover" src="videos/eheyciga.jpg" alt="">
+          <div class="screen low-play">
+            <video src="videos/eheyciga.mp4" poster="videos/eheyciga.jpg" preload="none" playsinline aria-label="Turner resting his chin on a cream Eheyciga pet bed with Margaux beside him, under the words POV: only child syndrome"></video>
+            <img class="print-cover" src="videos/eheyciga.jpg" alt="Turner resting his chin on a cream Eheyciga pet bed with Margaux beside him, under the words POV: only child syndrome">
             <div class="status" aria-hidden="true"><span>9:41</span><svg><use href="#status"/></svg></div>
             <button class="play" type="button" aria-label="Play the Eheyciga Reel"><svg aria-hidden="true"><use href="#play"/></svg></button>
             <i class="progress" aria-hidden="true"></i>
@@ -173,7 +175,6 @@ const STATS = {
       <h3>Also worked with</h3>
       <ul class="brand-list">
         <li>Diggs</li>
-        <li>Collars of Sweden</li>
       </ul>
     </div>
     <div class="stores">
@@ -203,7 +204,7 @@ const STATS = {
   <!-- CONTACT -->
   <section class="contact">
     <div class="contact-text">
-      <h2>Let’s be friends</h2>
+      <h2>Let’s be <img class="friends" src="images/friends.svg" width="3543" height="1242" alt="friends"></h2>
       <p>Tell me about your product, your timing and what you have in mind.</p>
       <a class="email" href="mailto:houseofdunlap@gmail.com">houseofdunlap@gmail.com</a>
       <ul class="social">

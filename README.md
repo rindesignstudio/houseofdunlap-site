@@ -9,12 +9,17 @@ The one-page site for houseofdunlap.com.
 3. Change only the text between the quotes, including `updated`.
 4. Click **Commit changes**. The site updates in a minute or two.
 
-The audience bars and the PDF update from the same block.
+The audience bars update from the same block. Make a new PDF afterwards (below).
 
 ## Make the PDF
 
-Open the site in Chrome on a computer and click **Save as PDF**. It makes two Letter pages.
-If the colors are missing, turn on **Background graphics** in the print window.
+The **Download PDF** button opens `house-of-dunlap-media-kit.pdf`. It does not change by itself,
+so make a new one after you update the stats:
+
+1. In Chrome on a computer, open https://houseofdunlap.com/?pdf
+2. Choose File > Print, then **Save as PDF**. Turn on **Background graphics**.
+3. Check that it has two pages, then name it `house-of-dunlap-media-kit.pdf`.
+4. Upload it here to replace the old one.
 
 ## Change a brand Reel
 
@@ -26,6 +31,7 @@ The brand name and Instagram link are in `index.html` under **BRANDS**.
 
 - `index.html`: the words and stats
 - `style.css`: the look, plus the PDF layout at the bottom
+- `house-of-dunlap-media-kit.pdf`: the file behind the Download PDF button
 - `images/`: photos, the browser icon, and `share.jpg` (the preview shown when the link is sent in a DM)
 - `videos/`: the brand Reels and their covers
 - `fonts/`: Rethink Sans, free to use under the included license

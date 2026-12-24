@@ -118,6 +118,7 @@ section, .hero { padding: var(--gap) var(--side); }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .tile { border-radius: 26px; padding: 20px; min-height: 148px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; line-height: 1.25; font-size: 16px; }
 .tile b { font-weight: 800; font-size: clamp(34px, 9.5vw, 60px); line-height: 1; white-space: nowrap; }
+.tile small { display: block; margin-top: 5px; font-size: 14px; }
 .tile.wide, .tile.full, .tile.audience { grid-column: 1 / -1; }
 .tile.wide b { font-size: clamp(76px, 22vw, 128px); }
 .butter { background: var(--butter); }
@@ -167,6 +168,7 @@ section, .hero { padding: var(--gap) var(--side); }
 .play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; color: var(--espresso); cursor: pointer; }
 .play:focus-visible { outline: 4px solid var(--butter); outline-offset: -8px; border-radius: 30px 30px 0 0; }
 .play svg { position: absolute; left: 50%; bottom: 7%; width: 66px; height: 66px; margin-left: -33px; padding: 16px; border-radius: 50%; background: rgba(255, 255, 255, .9); fill: currentColor; box-shadow: 0 6px 18px rgba(20, 14, 10, .25); transition: opacity .2s; }
+.low-play .play svg { bottom: 4%; width: 56px; height: 56px; margin-left: -28px; padding: 14px; } /* keeps clear of Turner's nose */
 .play:hover svg { background: var(--butter); }
 .playing .play svg { opacity: 0; }
 .progress { position: absolute; left: 0; bottom: 0; width: 0; height: 3px; background: var(--butter); }
@@ -193,6 +195,7 @@ section, .hero { padding: var(--gap) var(--side); }
 
 /* Contact */
 .contact { background: var(--blue); padding-bottom: 0; display: grid; gap: 36px; overflow: hidden; }
+.friends { display: inline-block; height: 1.18em; width: auto; max-width: none; margin: -.2em 0 -.02em -.13em; vertical-align: -.25em; }
 .contact-text > p { margin-top: 18px; font-size: 20px; max-width: 26em; }
 .email { display: inline-block; margin-top: 24px; font-size: clamp(22px, 6.3vw, 42px); font-weight: 800; line-height: 1.2; text-underline-offset: .16em; text-decoration-thickness: 3px; }
 .social li { flex: 0 1 auto; }
@@ -239,15 +242,20 @@ section, .hero { padding: var(--gap) var(--side); }
 }
 
 /* ============================================================
-   PDF MEDIA KIT: Print > Save as PDF makes two Letter pages
+   PRINT
+   Printing the page: ordinary margins, two pages, nothing split.
+   Adding ?pdf to the address: full-bleed Letter pages, used to make
+   house-of-dunlap-media-kit.pdf.
    ============================================================ */
-@page { size: 8.5in 11in; margin: 0; }
+@page { margin: .4in; }
+@page bleed { size: 8.5in 11in; margin: 0; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  html, body { width: 8.5in; }
   body { font-size: 10.5pt; line-height: 1.4; }
   .actions { display: none; }
-  .sheet { width: 8.5in; height: 10.98in; overflow: hidden; display: flex; flex-direction: column; break-inside: avoid; }
+  .sheet { zoom: .84; display: flex; flex-direction: column; break-inside: avoid; }
+  section, .hero, .tile, .deal, .phone, .checklist, .about-photo, .hero-photo { break-inside: avoid; }
+  .pdf .sheet { page: bleed; zoom: 1; width: 8.5in; height: 11in; overflow: hidden; }
   .sheet + .sheet { break-before: page; }
   section, .hero { padding: .38in .55in; }
   h1 { font-size: 53pt; }
@@ -274,9 +282,10 @@ section, .hero { padding: var(--gap) var(--side); }
   .stats { padding-top: 0; flex: 1; display: flex; flex-direction: column; }
   .section-head { margin-bottom: .14in; }
   .tiles { flex: 1; grid-template-rows: 1.15fr 1fr auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .1in; }
-  .tile { min-height: 0; padding: .15in; border-radius: .18in; font-size: 9.5pt; gap: 6px; }
+  .tile small { font-size: 8pt; margin-top: 2px; }
+  .tile { min-height: .95in; padding: .15in; border-radius: .18in; font-size: 9.5pt; gap: 6px; }
   .tile.wide, .tile.full { grid-column: span 2; }
-  .tile.audience { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: .35in; }
+  .tile.audience { min-height: 0; grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: .35in; }
   .tile b { font-size: 25pt; }
   .tile.wide b { font-size: 56pt; }
   .meter p { font-size: 10pt; margin-bottom: 3px; }
@@ -286,7 +295,7 @@ section, .hero { padding: var(--gap) var(--side); }
   .brands { padding: .42in .55in .36in; display: grid; grid-template-columns: 1fr 1fr; column-gap: .45in; }
   .brands h2, .deals { grid-column: 1 / -1; }
   .deals { margin: .24in 0 0; padding: 0; overflow: visible; justify-content: space-between; gap: .3in; }
-  .deal { flex: 0 0 2.25in; display: grid; grid-template-columns: 1.2in 1fr; grid-template-rows: 1fr auto auto 1.2fr; column-gap: .13in; font-size: 9pt; line-height: 1.3; }
+  .deal { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: 1.2in 1fr; grid-template-rows: 1fr auto auto 1.2fr; column-gap: .13in; font-size: 9pt; line-height: 1.3; }
   .phone { grid-row: 1 / 5; padding: 5px; border-radius: 19px; }
   .phone::before { top: 4px; height: 9px; border-radius: 0 0 6px 6px; }
   .screen { border-radius: 14px 14px 0 0; }
